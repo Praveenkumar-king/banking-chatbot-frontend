@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embed Test — Banking Chatbot</title>
+  <meta name="description" content="Test page demonstrating the banking chatbot embed script" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F8FAFC;
+      color: #1E293B;
+    }
+    /* Fake bank website layout */
+    header {
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+      color: white;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    header h1 { font-size: 22px; font-weight: 700; }
+    header p  { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+    nav {
+      background: #1E293B;
+      display: flex;
+      gap: 0;
+      padding: 0 40px;
+    }
+    nav a {
+      color: #94A3B8;
+      text-decoration: none;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    nav a:first-child { color: white; border-color: #2563EB; }
+    nav a:hover { color: white; }
+    .hero {
+      background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 60%, #1E293B 100%);
+      color: white;
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .hero h2 { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p  { font-size: 18px; opacity: 0.75; max-width: 500px; margin: 0 auto 32px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 12px 28px; background: #2563EB; color: white;
+      border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+    .btn-ghost {
+      padding: 12px 28px; background: transparent; color: white;
+      border: 1.5px solid rgba(255,255,255,0.3); border-radius: 8px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .products {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .products h3 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    .products > p { color: #64748B; margin-bottom: 32px; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .product-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .product-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .product-card p  { font-size: 13.5px; color: #64748B; line-height: 1.6; }
+    .embed-note {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin: 32px 40px;
+      font-size: 13.5px;
+      color: #166534;
+    }
+    .embed-note code {
+      background: #DCFCE7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    footer {
+      background: #0F172A;
+      color: #64748B;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fake bank website to demonstrate embed -->
+  <header>
+    <div style="font-size:28px">🏦</div>
+    <div>
+      <h1>SecureFinance Bank</h1>
+      <p>Trusted Banking · Secure Transactions · 24/7 Support</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Accounts</a>
+    <a href="#">Loans</a>
+    <a href="#">Cards</a>
+    <a href="#">Investments</a>
+  </nav>
+
+  <div class="hero">
+    <h2>Banking Made Simple</h2>
+    <p>Manage your finances seamlessly with our digital banking platform.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Open Account</button>
+      <button class="btn-ghost">Learn More</button>
+    </div>
+  </div>
+
+  <div class="embed-note">
+    ✅ <strong>Embed Demo</strong>: The chatbot widget below is loaded via
+    <code>&lt;script src="chatbot.js"&gt;&lt;/script&gt;</code> — the same one-liner
+    you can add to any website. Look for the floating 🏦 button at the bottom-right!
+  </div>
+
+  <div class="products">
+    <h3>Our Products</h3>
+    <p>Everything you need for modern banking, in one place.</p>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="icon">💰</div>
+        <h4>Savings Account</h4>
+        <p>Earn up to 7.1% interest on your savings with zero minimum balance.</p>
+      </div>
+      <div class="product-card">
+        <div class="icon">🏠</div>
+        <h4>Home Loans</h4>
+        <p>Get a home loan at competitive interest rates starting from 8.5% p.a.</p>
+      </div>
+      <div class="product-card">
+        <div class="icon">💳</div>
+        <h4>Credit Cards</h4>
+        <p>Reward points on every transaction. No annual fee for the first year.</p>
+      </div>
+      <div class="product-card">
+        <div class="icon">📈</div>
+        <h4>Investments</h4>
+        <p>Invest in mutual funds, FDs, and equities through a single dashboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2024 SecureFinance Bank. All rights reserved. |
+    FDIC Insured · Member DICGC
+  </footer>
+
+  <!--
+    ============================================================
+    EMBED SCRIPT — Add this one line to any website!
+    ============================================================
+    When chatbot.js is built (npm run build in chatbot-widget),
+    this script auto-initializes the banking chatbot widget.
+  -->
+  <script src="chatbot.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banking Chatbot — Widget Dev</title>
+    <meta name="description" content="Banking chatbot widget development server" />
+    <!-- Google Fonts loaded here for dev; production version injects its own font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94A3B8;
+      }
+      .dev-notice {
+        text-align: center;
+        max-width: 400px;
+        padding: 2rem;
+      }
+      .dev-notice h1 { color: #F1F5F9; font-size: 1.5rem; margin-bottom: 0.5rem; }
+      .dev-notice p  { font-size: 0.9rem; line-height: 1.6; }
+      .dev-notice span { color: #3B82F6; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="dev-notice">
+      <h1>🏦 Banking Chatbot</h1>
+      <p>Widget dev server running.<br/>Look for the floating button at the <span>bottom-right</span> of the screen.</p>
+    </div>
+    <!-- Widget mounts itself onto document.body -->
+    <div id="banking-chatbot-root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
